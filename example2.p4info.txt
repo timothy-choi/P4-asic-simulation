@@ -1,0 +1,558 @@
+tables {
+  preamble {
+    id: 33613271
+    name: "MyIngress.digest_profile_table"
+    alias: "digest_profile_table"
+  }
+  match_fields {
+    id: 1
+    name: "meta.logical_interface_table_digest_profile_index"
+    bitwidth: 8
+    match_type: EXACT
+  }
+  action_refs {
+    id: 16831903
+  }
+  action_refs {
+    id: 16800567
+    annotations: "@defaultonly()"
+  }
+  size: 256
+  idle_timeout_behavior: NO_TIMEOUT
+}
+tables {
+  preamble {
+    id: 33580471
+    name: "MyIngress.ecmp_group_descriptor_table"
+    alias: "ecmp_group_descriptor_table"
+  }
+  match_fields {
+    id: 1
+    name: "meta.lpm_table_index"
+    bitwidth: 17
+    match_type: EXACT
+  }
+  action_refs {
+    id: 16809185
+  }
+  action_refs {
+    id: 16800567
+    annotations: "@defaultonly()"
+  }
+  size: 32768
+  idle_timeout_behavior: NO_TIMEOUT
+}
+tables {
+  preamble {
+    id: 33587014
+    name: "MyIngress.logical_interface_table"
+    alias: "logical_interface_table"
+  }
+  match_fields {
+    id: 1
+    name: "meta.resolved_logical_if_index"
+    bitwidth: 16
+    match_type: EXACT
+  }
+  action_refs {
+    id: 16838435
+  }
+  action_refs {
+    id: 16800567
+    annotations: "@defaultonly()"
+  }
+  size: 12288
+  idle_timeout_behavior: NO_TIMEOUT
+}
+tables {
+  preamble {
+    id: 33565835
+    name: "MyIngress.lpm_table"
+    alias: "lpm_table"
+  }
+  match_fields {
+    id: 1
+    name: "meta.parser1_ipv4_or_ipv6"
+    bitwidth: 1
+    match_type: EXACT
+  }
+  match_fields {
+    id: 2
+    name: "meta.logical_interface_table_vrf"
+    bitwidth: 15
+    match_type: EXACT
+  }
+  match_fields {
+    id: 3
+    name: "meta.parser1_dest_ip"
+    bitwidth: 128
+    match_type: LPM
+  }
+  action_refs {
+    id: 16837431
+  }
+  action_refs {
+    id: 16800567
+    annotations: "@defaultonly()"
+  }
+  size: 1048576
+  idle_timeout_behavior: NO_TIMEOUT
+}
+tables {
+  preamble {
+    id: 33581868
+    name: "MyIngress.next_hop_group_member_table"
+    alias: "next_hop_group_member_table"
+  }
+  match_fields {
+    id: 1
+    name: "meta.lpm_table_index"
+    bitwidth: 17
+    match_type: EXACT
+  }
+  match_fields {
+    id: 2
+    name: "meta.lpm_table_index"
+    bitwidth: 17
+    match_type: EXACT
+  }
+  match_fields {
+    id: 3
+    name: "meta.lpm_table_index_type"
+    bitwidth: 3
+    match_type: EXACT
+  }
+  match_fields {
+    id: 4
+    name: "meta.lpm_table_packet_action"
+    bitwidth: 8
+    match_type: EXACT
+  }
+  match_fields {
+    id: 5
+    name: "meta.digest_result"
+    bitwidth: 32
+    match_type: EXACT
+  }
+  action_refs {
+    id: 16842250
+  }
+  action_refs {
+    id: 16800567
+    annotations: "@defaultonly()"
+  }
+  size: 4096
+  idle_timeout_behavior: NO_TIMEOUT
+}
+tables {
+  preamble {
+    id: 33590233
+    name: "MyIngress.next_hop_table"
+    alias: "next_hop_table"
+  }
+  match_fields {
+    id: 1
+    name: "meta.final_next_hop_id"
+    bitwidth: 12
+    match_type: EXACT
+  }
+  action_refs {
+    id: 16781674
+  }
+  action_refs {
+    id: 16800567
+    annotations: "@defaultonly()"
+  }
+  size: 4096
+  idle_timeout_behavior: NO_TIMEOUT
+}
+tables {
+  preamble {
+    id: 33554803
+    name: "MyIngress.port_table"
+    alias: "port_table"
+  }
+  match_fields {
+    id: 1
+    name: "meta.src_port"
+    bitwidth: 6
+    match_type: EXACT
+  }
+  action_refs {
+    id: 16811567
+  }
+  action_refs {
+    id: 16800567
+    annotations: "@defaultonly()"
+  }
+  size: 64
+  idle_timeout_behavior: NO_TIMEOUT
+}
+tables {
+  preamble {
+    id: 33613941
+    name: "MyIngress.port_vlan_table"
+    alias: "port_vlan_table"
+  }
+  match_fields {
+    id: 1
+    name: "meta.port_table_logical_port_number"
+    bitwidth: 6
+    match_type: EXACT
+  }
+  match_fields {
+    id: 2
+    name: "meta.parser1_outer_vlan"
+    bitwidth: 12
+    match_type: EXACT
+  }
+  action_refs {
+    id: 16787122
+  }
+  action_refs {
+    id: 16800567
+    annotations: "@defaultonly()"
+  }
+  size: 12288
+  idle_timeout_behavior: NO_TIMEOUT
+}
+tables {
+  preamble {
+    id: 33603804
+    name: "MyEgress.egress_port_table"
+    alias: "egress_port_table"
+  }
+  match_fields {
+    id: 1
+    name: "meta.output_port_index"
+    bitwidth: 6
+    match_type: EXACT
+  }
+  action_refs {
+    id: 16831401
+  }
+  action_refs {
+    id: 16800567
+    annotations: "@defaultonly()"
+  }
+  size: 4096
+  idle_timeout_behavior: NO_TIMEOUT
+}
+tables {
+  preamble {
+    id: 33615649
+    name: "MyEgress.neighbor_entry_table"
+    alias: "neighbor_entry_table"
+  }
+  match_fields {
+    id: 1
+    name: "meta.neighbor_index"
+    bitwidth: 16
+    match_type: EXACT
+  }
+  action_refs {
+    id: 16830260
+  }
+  action_refs {
+    id: 16800567
+    annotations: "@defaultonly()"
+  }
+  size: 65536
+  idle_timeout_behavior: NO_TIMEOUT
+}
+tables {
+  preamble {
+    id: 33580184
+    name: "MyEgress.router_interface_table"
+    alias: "router_interface_table"
+  }
+  match_fields {
+    id: 1
+    name: "meta.egress_router_interface"
+    bitwidth: 12
+    match_type: EXACT
+  }
+  action_refs {
+    id: 16833219
+  }
+  action_refs {
+    id: 16800567
+    annotations: "@defaultonly()"
+  }
+  size: 65536
+  idle_timeout_behavior: NO_TIMEOUT
+}
+actions {
+  preamble {
+    id: 16800567
+    name: "NoAction"
+    alias: "NoAction"
+  }
+}
+actions {
+  preamble {
+    id: 16831903
+    name: "MyIngress.digest_profile_table_action"
+    alias: "digest_profile_table_action"
+  }
+  params {
+    id: 1
+    name: "digest_profile_table_digest_profile"
+    bitwidth: 40
+  }
+}
+actions {
+  preamble {
+    id: 16809185
+    name: "MyIngress.ecmp_group_descriptor_table_action"
+    alias: "ecmp_group_descriptor_table_action"
+  }
+  params {
+    id: 1
+    name: "ecmp_group_descriptor_table_ecmp_member_index"
+    bitwidth: 19
+  }
+  params {
+    id: 2
+    name: "ecmp_group_descriptor_table_ecmp_group_size"
+    bitwidth: 16
+  }
+  params {
+    id: 3
+    name: "ecmp_group_descriptor_table_ecmp_mode"
+    bitwidth: 1
+  }
+}
+actions {
+  preamble {
+    id: 16838435
+    name: "MyIngress.logical_interface_table_action"
+    alias: "logical_interface_table_action"
+  }
+  params {
+    id: 1
+    name: "logical_interface_table_vlan_member_admit"
+    bitwidth: 1
+  }
+  params {
+    id: 2
+    name: "logical_interface_table_my_mac"
+    bitwidth: 48
+  }
+  params {
+    id: 3
+    name: "logical_interface_table_vrf"
+    bitwidth: 15
+  }
+  params {
+    id: 4
+    name: "logical_interface_table_logical_if_counter_id"
+    bitwidth: 8
+  }
+  params {
+    id: 5
+    name: "logical_interface_table_L3_interface_index"
+    bitwidth: 12
+  }
+  params {
+    id: 6
+    name: "logical_interface_table_allow_ipv4_unicast"
+    bitwidth: 1
+  }
+  params {
+    id: 7
+    name: "logical_interface_table_allow_ipv6_unicast"
+    bitwidth: 1
+  }
+  params {
+    id: 8
+    name: "logical_interface_table_digest_profile_index"
+    bitwidth: 8
+  }
+  params {
+    id: 9
+    name: "logical_interface_table_qos_source"
+    bitwidth: 8
+  }
+  params {
+    id: 10
+    name: "logical_interface_table_qos_profile"
+    bitwidth: 8
+  }
+}
+actions {
+  preamble {
+    id: 16837431
+    name: "MyIngress.lpm_table_action"
+    alias: "lpm_table_action"
+  }
+  params {
+    id: 1
+    name: "lpm_table_index"
+    bitwidth: 17
+  }
+  params {
+    id: 2
+    name: "lpm_table_index_type"
+    bitwidth: 3
+  }
+  params {
+    id: 3
+    name: "lpm_table_packet_action"
+    bitwidth: 8
+  }
+  params {
+    id: 4
+    name: "lpm_table_acl_metadata"
+    bitwidth: 4
+  }
+}
+actions {
+  preamble {
+    id: 16842250
+    name: "MyIngress.next_hop_group_member_table_action"
+    alias: "next_hop_group_member_table_action"
+  }
+  params {
+    id: 1
+    name: "next_hop_group_member_table_routing_strategy_type"
+    bitwidth: 1
+  }
+  params {
+    id: 2
+    name: "next_hop_group_member_table_group_members"
+    bitwidth: 16
+  }
+  params {
+    id: 3
+    name: "next_hop_group_member_table_next_hop_id"
+    bitwidth: 16
+  }
+}
+actions {
+  preamble {
+    id: 16781674
+    name: "MyIngress.next_hop_table_action"
+    alias: "next_hop_table_action"
+  }
+  params {
+    id: 1
+    name: "next_hop_table_type_of_next_hop"
+    bitwidth: 4
+  }
+  params {
+    id: 2
+    name: "next_hop_table_egress_router_interface"
+    bitwidth: 12
+  }
+  params {
+    id: 3
+    name: "next_hop_table_destination_port"
+    bitwidth: 13
+  }
+  params {
+    id: 4
+    name: "next_hop_table_neighbor_index"
+    bitwidth: 16
+  }
+  params {
+    id: 5
+    name: "next_hop_table_tunnel_index"
+    bitwidth: 16
+  }
+  params {
+    id: 6
+    name: "next_hop_table_tunnel_pkt"
+    bitwidth: 1
+  }
+  params {
+    id: 7
+    name: "next_hop_table_srv6_shift_or_term_re_encap"
+    bitwidth: 1
+  }
+}
+actions {
+  preamble {
+    id: 16811567
+    name: "MyIngress.port_table_action"
+    alias: "port_table_action"
+  }
+  params {
+    id: 1
+    name: "port_table_logical_if"
+    bitwidth: 16
+  }
+  params {
+    id: 2
+    name: "port_table_port_plus_vlan_en"
+    bitwidth: 1
+  }
+  params {
+    id: 3
+    name: "port_table_logical_port_number"
+    bitwidth: 6
+  }
+}
+actions {
+  preamble {
+    id: 16787122
+    name: "MyIngress.port_vlan_table_action"
+    alias: "port_vlan_table_action"
+  }
+  params {
+    id: 1
+    name: "port_vlan_table_logical_if"
+    bitwidth: 16
+  }
+}
+actions {
+  preamble {
+    id: 16831401
+    name: "MyEgress.egress_port_table_action"
+    alias: "egress_port_table_action"
+  }
+  params {
+    id: 1
+    name: "egress_port_table_port_attributes"
+    bitwidth: 6
+  }
+  params {
+    id: 2
+    name: "egress_port_table_drop"
+    bitwidth: 1
+  }
+  params {
+    id: 3
+    name: "egress_port_table_sflow"
+    bitwidth: 1
+  }
+  params {
+    id: 4
+    name: "egress_port_table_default_port_vlan"
+    bitwidth: 32
+  }
+}
+actions {
+  preamble {
+    id: 16830260
+    name: "MyEgress.neighbor_entry_table_action"
+    alias: "neighbor_entry_table_action"
+  }
+  params {
+    id: 1
+    name: "neighbor_entry_table_destination_mac_address"
+    bitwidth: 48
+  }
+}
+actions {
+  preamble {
+    id: 16833219
+    name: "MyEgress.router_interface_table_action"
+    alias: "router_interface_table_action"
+  }
+  params {
+    id: 1
+    name: "router_interface_table_destination_ip_address"
+    bitwidth: 48
+  }
+}

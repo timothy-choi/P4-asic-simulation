@@ -1,0 +1,1035 @@
+{
+  "header_types" : [
+    {
+      "name" : "scalars_0",
+      "id" : 0,
+      "fields" : [
+        ["metadata.logical_interface_table_digest_profile_index", 8, false],
+        ["metadata.lpm_table_index", 17, false],
+        ["metadata.resolved_logical_if_index", 16, false],
+        ["metadata.parser1_ipv4_or_ipv6", 1, false],
+        ["metadata.logical_interface_table_vrf", 15, false],
+        ["metadata.parser1_dest_ip", 128, false],
+        ["metadata.lpm_table_index_type", 3, false],
+        ["metadata.lpm_table_packet_action", 8, false],
+        ["metadata.digest_result", 32, false],
+        ["metadata.final_next_hop_id", 12, false],
+        ["metadata.src_port", 6, false],
+        ["metadata.port_table_logical_port_number", 6, false],
+        ["metadata.parser1_outer_vlan", 12, false],
+        ["metadata.output_port_index", 6, false],
+        ["metadata.neighbor_index", 16, false],
+        ["metadata.egress_router_interface", 12, false],
+        ["_padding_0", 6, false]
+      ]
+    },
+    {
+      "name" : "standard_metadata",
+      "id" : 1,
+      "fields" : [
+        ["ingress_port", 9, false],
+        ["egress_spec", 9, false],
+        ["egress_port", 9, false],
+        ["clone_spec", 32, false],
+        ["instance_type", 32, false],
+        ["drop", 1, false],
+        ["recirculate_port", 16, false],
+        ["packet_length", 32, false],
+        ["enq_timestamp", 32, false],
+        ["enq_qdepth", 19, false],
+        ["deq_timedelta", 32, false],
+        ["deq_qdepth", 19, false],
+        ["ingress_global_timestamp", 48, false],
+        ["egress_global_timestamp", 48, false],
+        ["lf_field_list", 32, false],
+        ["mcast_grp", 16, false],
+        ["resubmit_flag", 32, false],
+        ["egress_rid", 16, false],
+        ["checksum_error", 1, false],
+        ["recirculate_flag", 32, false],
+        ["_padding", 5, false]
+      ]
+    },
+    {
+      "name" : "ethernet_t",
+      "id" : 2,
+      "fields" : [
+        ["dstAddr", 48, false],
+        ["srcAddr", 48, false],
+        ["etherType", 16, false]
+      ]
+    },
+    {
+      "name" : "ipv4_t",
+      "id" : 3,
+      "fields" : [
+        ["version", 4, false],
+        ["ihl", 4, false],
+        ["diffserv", 8, false],
+        ["totalLen", 16, false],
+        ["identification", 16, false],
+        ["flags", 3, false],
+        ["fragOffset", 13, false],
+        ["ttl", 8, false],
+        ["protocol", 8, false],
+        ["hdrChecksum", 16, false],
+        ["srcAddr", 32, false],
+        ["dstAddr", 32, false]
+      ]
+    }
+  ],
+  "headers" : [
+    {
+      "name" : "scalars",
+      "id" : 0,
+      "header_type" : "scalars_0",
+      "metadata" : true,
+      "pi_omit" : true
+    },
+    {
+      "name" : "standard_metadata",
+      "id" : 1,
+      "header_type" : "standard_metadata",
+      "metadata" : true,
+      "pi_omit" : true
+    },
+    {
+      "name" : "ethernet",
+      "id" : 2,
+      "header_type" : "ethernet_t",
+      "metadata" : false,
+      "pi_omit" : true
+    },
+    {
+      "name" : "ipv4",
+      "id" : 3,
+      "header_type" : "ipv4_t",
+      "metadata" : false,
+      "pi_omit" : true
+    }
+  ],
+  "header_stacks" : [],
+  "header_union_types" : [],
+  "header_unions" : [],
+  "header_union_stacks" : [],
+  "field_lists" : [],
+  "errors" : [],
+  "enums" : [],
+  "parsers" : [
+    {
+      "name" : "parser",
+      "id" : 0,
+      "init_state" : "start",
+      "parse_states" : [
+        {
+          "name" : "start",
+          "id" : 0,
+          "parser_ops" : [
+            {
+              "parameters" : [
+                {
+                  "type" : "regular",
+                  "value" : "ethernet"
+                }
+              ],
+              "op" : "extract"
+            }
+          ],
+          "transitions" : [
+            {
+              "type" : "hexstr",
+              "value" : "0x0800",
+              "mask" : null,
+              "next_state" : "parse_ipv4"
+            },
+            {
+              "value" : "default",
+              "mask" : null,
+              "next_state" : null
+            }
+          ],
+          "transition_key" : [
+            {
+              "type" : "field",
+              "value" : ["ethernet", "etherType"]
+            }
+          ]
+        },
+        {
+          "name" : "parse_ipv4",
+          "id" : 1,
+          "parser_ops" : [
+            {
+              "parameters" : [
+                {
+                  "type" : "regular",
+                  "value" : "ipv4"
+                }
+              ],
+              "op" : "extract"
+            }
+          ],
+          "transitions" : [
+            {
+              "value" : "default",
+              "mask" : null,
+              "next_state" : null
+            }
+          ],
+          "transition_key" : []
+        }
+      ]
+    }
+  ],
+  "parse_vsets" : [],
+  "deparsers" : [
+    {
+      "name" : "deparser",
+      "id" : 0,
+      "source_info" : {
+        "filename" : "example2.p4",
+        "line" : 308,
+        "column" : 8,
+        "source_fragment" : "MyDeparser"
+      },
+      "order" : ["ethernet", "ipv4"]
+    }
+  ],
+  "meter_arrays" : [],
+  "counter_arrays" : [],
+  "register_arrays" : [],
+  "calculations" : [],
+  "learn_lists" : [],
+  "actions" : [
+    {
+      "name" : "NoAction",
+      "id" : 0,
+      "runtime_data" : [],
+      "primitives" : []
+    },
+    {
+      "name" : "NoAction",
+      "id" : 1,
+      "runtime_data" : [],
+      "primitives" : []
+    },
+    {
+      "name" : "NoAction",
+      "id" : 2,
+      "runtime_data" : [],
+      "primitives" : []
+    },
+    {
+      "name" : "NoAction",
+      "id" : 3,
+      "runtime_data" : [],
+      "primitives" : []
+    },
+    {
+      "name" : "NoAction",
+      "id" : 4,
+      "runtime_data" : [],
+      "primitives" : []
+    },
+    {
+      "name" : "NoAction",
+      "id" : 5,
+      "runtime_data" : [],
+      "primitives" : []
+    },
+    {
+      "name" : "NoAction",
+      "id" : 6,
+      "runtime_data" : [],
+      "primitives" : []
+    },
+    {
+      "name" : "NoAction",
+      "id" : 7,
+      "runtime_data" : [],
+      "primitives" : []
+    },
+    {
+      "name" : "MyIngress.digest_profile_table_action",
+      "id" : 8,
+      "runtime_data" : [
+        {
+          "name" : "digest_profile_table_digest_profile",
+          "bitwidth" : 40
+        }
+      ],
+      "primitives" : []
+    },
+    {
+      "name" : "MyIngress.ecmp_group_descriptor_table_action",
+      "id" : 9,
+      "runtime_data" : [
+        {
+          "name" : "ecmp_group_descriptor_table_ecmp_member_index",
+          "bitwidth" : 19
+        },
+        {
+          "name" : "ecmp_group_descriptor_table_ecmp_group_size",
+          "bitwidth" : 16
+        },
+        {
+          "name" : "ecmp_group_descriptor_table_ecmp_mode",
+          "bitwidth" : 1
+        }
+      ],
+      "primitives" : []
+    },
+    {
+      "name" : "MyIngress.logical_interface_table_action",
+      "id" : 10,
+      "runtime_data" : [
+        {
+          "name" : "logical_interface_table_vlan_member_admit",
+          "bitwidth" : 1
+        },
+        {
+          "name" : "logical_interface_table_my_mac",
+          "bitwidth" : 48
+        },
+        {
+          "name" : "logical_interface_table_vrf",
+          "bitwidth" : 15
+        },
+        {
+          "name" : "logical_interface_table_logical_if_counter_id",
+          "bitwidth" : 8
+        },
+        {
+          "name" : "logical_interface_table_L3_interface_index",
+          "bitwidth" : 12
+        },
+        {
+          "name" : "logical_interface_table_allow_ipv4_unicast",
+          "bitwidth" : 1
+        },
+        {
+          "name" : "logical_interface_table_allow_ipv6_unicast",
+          "bitwidth" : 1
+        },
+        {
+          "name" : "logical_interface_table_digest_profile_index",
+          "bitwidth" : 8
+        },
+        {
+          "name" : "logical_interface_table_qos_source",
+          "bitwidth" : 8
+        },
+        {
+          "name" : "logical_interface_table_qos_profile",
+          "bitwidth" : 8
+        }
+      ],
+      "primitives" : []
+    },
+    {
+      "name" : "MyIngress.lpm_table_action",
+      "id" : 11,
+      "runtime_data" : [
+        {
+          "name" : "lpm_table_index",
+          "bitwidth" : 17
+        },
+        {
+          "name" : "lpm_table_index_type",
+          "bitwidth" : 3
+        },
+        {
+          "name" : "lpm_table_packet_action",
+          "bitwidth" : 8
+        },
+        {
+          "name" : "lpm_table_acl_metadata",
+          "bitwidth" : 4
+        }
+      ],
+      "primitives" : []
+    },
+    {
+      "name" : "MyIngress.next_hop_group_member_table_action",
+      "id" : 12,
+      "runtime_data" : [
+        {
+          "name" : "next_hop_group_member_table_routing_strategy_type",
+          "bitwidth" : 1
+        },
+        {
+          "name" : "next_hop_group_member_table_group_members",
+          "bitwidth" : 16
+        },
+        {
+          "name" : "next_hop_group_member_table_next_hop_id",
+          "bitwidth" : 16
+        }
+      ],
+      "primitives" : []
+    },
+    {
+      "name" : "MyIngress.next_hop_table_action",
+      "id" : 13,
+      "runtime_data" : [
+        {
+          "name" : "next_hop_table_type_of_next_hop",
+          "bitwidth" : 4
+        },
+        {
+          "name" : "next_hop_table_egress_router_interface",
+          "bitwidth" : 12
+        },
+        {
+          "name" : "next_hop_table_destination_port",
+          "bitwidth" : 13
+        },
+        {
+          "name" : "next_hop_table_neighbor_index",
+          "bitwidth" : 16
+        },
+        {
+          "name" : "next_hop_table_tunnel_index",
+          "bitwidth" : 16
+        },
+        {
+          "name" : "next_hop_table_tunnel_pkt",
+          "bitwidth" : 1
+        },
+        {
+          "name" : "next_hop_table_srv6_shift_or_term_re_encap",
+          "bitwidth" : 1
+        }
+      ],
+      "primitives" : []
+    },
+    {
+      "name" : "MyIngress.port_table_action",
+      "id" : 14,
+      "runtime_data" : [
+        {
+          "name" : "port_table_logical_if",
+          "bitwidth" : 16
+        },
+        {
+          "name" : "port_table_port_plus_vlan_en",
+          "bitwidth" : 1
+        },
+        {
+          "name" : "port_table_logical_port_number",
+          "bitwidth" : 6
+        }
+      ],
+      "primitives" : []
+    },
+    {
+      "name" : "MyIngress.port_vlan_table_action",
+      "id" : 15,
+      "runtime_data" : [
+        {
+          "name" : "port_vlan_table_logical_if",
+          "bitwidth" : 16
+        }
+      ],
+      "primitives" : []
+    },
+    {
+      "name" : "NoAction",
+      "id" : 16,
+      "runtime_data" : [],
+      "primitives" : []
+    },
+    {
+      "name" : "NoAction",
+      "id" : 17,
+      "runtime_data" : [],
+      "primitives" : []
+    },
+    {
+      "name" : "NoAction",
+      "id" : 18,
+      "runtime_data" : [],
+      "primitives" : []
+    },
+    {
+      "name" : "MyEgress.egress_port_table_action",
+      "id" : 19,
+      "runtime_data" : [
+        {
+          "name" : "egress_port_table_port_attributes",
+          "bitwidth" : 6
+        },
+        {
+          "name" : "egress_port_table_drop",
+          "bitwidth" : 1
+        },
+        {
+          "name" : "egress_port_table_sflow",
+          "bitwidth" : 1
+        },
+        {
+          "name" : "egress_port_table_default_port_vlan",
+          "bitwidth" : 32
+        }
+      ],
+      "primitives" : []
+    },
+    {
+      "name" : "MyEgress.neighbor_entry_table_action",
+      "id" : 20,
+      "runtime_data" : [
+        {
+          "name" : "neighbor_entry_table_destination_mac_address",
+          "bitwidth" : 48
+        }
+      ],
+      "primitives" : []
+    },
+    {
+      "name" : "MyEgress.router_interface_table_action",
+      "id" : 21,
+      "runtime_data" : [
+        {
+          "name" : "router_interface_table_destination_ip_address",
+          "bitwidth" : 48
+        }
+      ],
+      "primitives" : []
+    }
+  ],
+  "pipelines" : [
+    {
+      "name" : "ingress",
+      "id" : 0,
+      "source_info" : {
+        "filename" : "example2.p4",
+        "line" : 86,
+        "column" : 8,
+        "source_fragment" : "MyIngress"
+      },
+      "init_table" : "MyIngress.digest_profile_table",
+      "tables" : [
+        {
+          "name" : "MyIngress.digest_profile_table",
+          "id" : 0,
+          "source_info" : {
+            "filename" : "example2.p4",
+            "line" : 91,
+            "column" : 6,
+            "source_fragment" : "digest_profile_table"
+          },
+          "key" : [
+            {
+              "match_type" : "exact",
+              "name" : "meta.logical_interface_table_digest_profile_index",
+              "target" : ["scalars", "metadata.logical_interface_table_digest_profile_index"],
+              "mask" : null
+            }
+          ],
+          "match_type" : "exact",
+          "type" : "simple",
+          "max_size" : 256,
+          "with_counters" : false,
+          "support_timeout" : false,
+          "direct_meters" : null,
+          "action_ids" : [8, 0],
+          "actions" : ["MyIngress.digest_profile_table_action", "NoAction"],
+          "base_default_next" : "MyIngress.ecmp_group_descriptor_table",
+          "next_tables" : {
+            "MyIngress.digest_profile_table_action" : "MyIngress.ecmp_group_descriptor_table",
+            "NoAction" : "MyIngress.ecmp_group_descriptor_table"
+          },
+          "default_entry" : {
+            "action_id" : 0,
+            "action_const" : false,
+            "action_data" : [],
+            "action_entry_const" : false
+          }
+        },
+        {
+          "name" : "MyIngress.ecmp_group_descriptor_table",
+          "id" : 1,
+          "source_info" : {
+            "filename" : "example2.p4",
+            "line" : 107,
+            "column" : 6,
+            "source_fragment" : "ecmp_group_descriptor_table"
+          },
+          "key" : [
+            {
+              "match_type" : "exact",
+              "name" : "meta.lpm_table_index",
+              "target" : ["scalars", "metadata.lpm_table_index"],
+              "mask" : null
+            }
+          ],
+          "match_type" : "exact",
+          "type" : "simple",
+          "max_size" : 32768,
+          "with_counters" : false,
+          "support_timeout" : false,
+          "direct_meters" : null,
+          "action_ids" : [9, 1],
+          "actions" : ["MyIngress.ecmp_group_descriptor_table_action", "NoAction"],
+          "base_default_next" : "MyIngress.logical_interface_table",
+          "next_tables" : {
+            "MyIngress.ecmp_group_descriptor_table_action" : "MyIngress.logical_interface_table",
+            "NoAction" : "MyIngress.logical_interface_table"
+          },
+          "default_entry" : {
+            "action_id" : 1,
+            "action_const" : false,
+            "action_data" : [],
+            "action_entry_const" : false
+          }
+        },
+        {
+          "name" : "MyIngress.logical_interface_table",
+          "id" : 2,
+          "source_info" : {
+            "filename" : "example2.p4",
+            "line" : 130,
+            "column" : 6,
+            "source_fragment" : "logical_interface_table"
+          },
+          "key" : [
+            {
+              "match_type" : "exact",
+              "name" : "meta.resolved_logical_if_index",
+              "target" : ["scalars", "metadata.resolved_logical_if_index"],
+              "mask" : null
+            }
+          ],
+          "match_type" : "exact",
+          "type" : "simple",
+          "max_size" : 12288,
+          "with_counters" : false,
+          "support_timeout" : false,
+          "direct_meters" : null,
+          "action_ids" : [10, 2],
+          "actions" : ["MyIngress.logical_interface_table_action", "NoAction"],
+          "base_default_next" : "MyIngress.lpm_table",
+          "next_tables" : {
+            "MyIngress.logical_interface_table_action" : "MyIngress.lpm_table",
+            "NoAction" : "MyIngress.lpm_table"
+          },
+          "default_entry" : {
+            "action_id" : 2,
+            "action_const" : false,
+            "action_data" : [],
+            "action_entry_const" : false
+          }
+        },
+        {
+          "name" : "MyIngress.lpm_table",
+          "id" : 3,
+          "source_info" : {
+            "filename" : "example2.p4",
+            "line" : 147,
+            "column" : 6,
+            "source_fragment" : "lpm_table"
+          },
+          "key" : [
+            {
+              "match_type" : "exact",
+              "name" : "meta.parser1_ipv4_or_ipv6",
+              "target" : ["scalars", "metadata.parser1_ipv4_or_ipv6"],
+              "mask" : null
+            },
+            {
+              "match_type" : "exact",
+              "name" : "meta.logical_interface_table_vrf",
+              "target" : ["scalars", "metadata.logical_interface_table_vrf"],
+              "mask" : null
+            },
+            {
+              "match_type" : "lpm",
+              "name" : "meta.parser1_dest_ip",
+              "target" : ["scalars", "metadata.parser1_dest_ip"],
+              "mask" : null
+            }
+          ],
+          "match_type" : "lpm",
+          "type" : "simple",
+          "max_size" : 1048576,
+          "with_counters" : false,
+          "support_timeout" : false,
+          "direct_meters" : null,
+          "action_ids" : [11, 3],
+          "actions" : ["MyIngress.lpm_table_action", "NoAction"],
+          "base_default_next" : "MyIngress.next_hop_group_member_table",
+          "next_tables" : {
+            "MyIngress.lpm_table_action" : "MyIngress.next_hop_group_member_table",
+            "NoAction" : "MyIngress.next_hop_group_member_table"
+          },
+          "default_entry" : {
+            "action_id" : 3,
+            "action_const" : false,
+            "action_data" : [],
+            "action_entry_const" : false
+          }
+        },
+        {
+          "name" : "MyIngress.next_hop_group_member_table",
+          "id" : 4,
+          "source_info" : {
+            "filename" : "example2.p4",
+            "line" : 165,
+            "column" : 6,
+            "source_fragment" : "next_hop_group_member_table"
+          },
+          "key" : [
+            {
+              "match_type" : "exact",
+              "name" : "meta.lpm_table_index",
+              "target" : ["scalars", "metadata.lpm_table_index"],
+              "mask" : null
+            },
+            {
+              "match_type" : "exact",
+              "name" : "meta.lpm_table_index",
+              "target" : ["scalars", "metadata.lpm_table_index"],
+              "mask" : null
+            },
+            {
+              "match_type" : "exact",
+              "name" : "meta.lpm_table_index_type",
+              "target" : ["scalars", "metadata.lpm_table_index_type"],
+              "mask" : null
+            },
+            {
+              "match_type" : "exact",
+              "name" : "meta.lpm_table_packet_action",
+              "target" : ["scalars", "metadata.lpm_table_packet_action"],
+              "mask" : null
+            },
+            {
+              "match_type" : "exact",
+              "name" : "meta.digest_result",
+              "target" : ["scalars", "metadata.digest_result"],
+              "mask" : null
+            }
+          ],
+          "match_type" : "exact",
+          "type" : "simple",
+          "max_size" : 4096,
+          "with_counters" : false,
+          "support_timeout" : false,
+          "direct_meters" : null,
+          "action_ids" : [12, 4],
+          "actions" : ["MyIngress.next_hop_group_member_table_action", "NoAction"],
+          "base_default_next" : "MyIngress.next_hop_table",
+          "next_tables" : {
+            "MyIngress.next_hop_group_member_table_action" : "MyIngress.next_hop_table",
+            "NoAction" : "MyIngress.next_hop_table"
+          },
+          "default_entry" : {
+            "action_id" : 4,
+            "action_const" : false,
+            "action_data" : [],
+            "action_entry_const" : false
+          }
+        },
+        {
+          "name" : "MyIngress.next_hop_table",
+          "id" : 5,
+          "source_info" : {
+            "filename" : "example2.p4",
+            "line" : 189,
+            "column" : 6,
+            "source_fragment" : "next_hop_table"
+          },
+          "key" : [
+            {
+              "match_type" : "exact",
+              "name" : "meta.final_next_hop_id",
+              "target" : ["scalars", "metadata.final_next_hop_id"],
+              "mask" : null
+            }
+          ],
+          "match_type" : "exact",
+          "type" : "simple",
+          "max_size" : 4096,
+          "with_counters" : false,
+          "support_timeout" : false,
+          "direct_meters" : null,
+          "action_ids" : [13, 5],
+          "actions" : ["MyIngress.next_hop_table_action", "NoAction"],
+          "base_default_next" : "MyIngress.port_table",
+          "next_tables" : {
+            "MyIngress.next_hop_table_action" : "MyIngress.port_table",
+            "NoAction" : "MyIngress.port_table"
+          },
+          "default_entry" : {
+            "action_id" : 5,
+            "action_const" : false,
+            "action_data" : [],
+            "action_entry_const" : false
+          }
+        },
+        {
+          "name" : "MyIngress.port_table",
+          "id" : 6,
+          "source_info" : {
+            "filename" : "example2.p4",
+            "line" : 205,
+            "column" : 6,
+            "source_fragment" : "port_table"
+          },
+          "key" : [
+            {
+              "match_type" : "exact",
+              "name" : "meta.src_port",
+              "target" : ["scalars", "metadata.src_port"],
+              "mask" : null
+            }
+          ],
+          "match_type" : "exact",
+          "type" : "simple",
+          "max_size" : 64,
+          "with_counters" : false,
+          "support_timeout" : false,
+          "direct_meters" : null,
+          "action_ids" : [14, 6],
+          "actions" : ["MyIngress.port_table_action", "NoAction"],
+          "base_default_next" : "MyIngress.port_vlan_table",
+          "next_tables" : {
+            "MyIngress.port_table_action" : "MyIngress.port_vlan_table",
+            "NoAction" : "MyIngress.port_vlan_table"
+          },
+          "default_entry" : {
+            "action_id" : 6,
+            "action_const" : false,
+            "action_data" : [],
+            "action_entry_const" : false
+          }
+        },
+        {
+          "name" : "MyIngress.port_vlan_table",
+          "id" : 7,
+          "source_info" : {
+            "filename" : "example2.p4",
+            "line" : 219,
+            "column" : 6,
+            "source_fragment" : "port_vlan_table"
+          },
+          "key" : [
+            {
+              "match_type" : "exact",
+              "name" : "meta.port_table_logical_port_number",
+              "target" : ["scalars", "metadata.port_table_logical_port_number"],
+              "mask" : null
+            },
+            {
+              "match_type" : "exact",
+              "name" : "meta.parser1_outer_vlan",
+              "target" : ["scalars", "metadata.parser1_outer_vlan"],
+              "mask" : null
+            }
+          ],
+          "match_type" : "exact",
+          "type" : "simple",
+          "max_size" : 12288,
+          "with_counters" : false,
+          "support_timeout" : false,
+          "direct_meters" : null,
+          "action_ids" : [15, 7],
+          "actions" : ["MyIngress.port_vlan_table_action", "NoAction"],
+          "base_default_next" : null,
+          "next_tables" : {
+            "MyIngress.port_vlan_table_action" : null,
+            "NoAction" : null
+          },
+          "default_entry" : {
+            "action_id" : 7,
+            "action_const" : false,
+            "action_data" : [],
+            "action_entry_const" : false
+          }
+        }
+      ],
+      "action_profiles" : [],
+      "conditionals" : []
+    },
+    {
+      "name" : "egress",
+      "id" : 1,
+      "source_info" : {
+        "filename" : "example2.p4",
+        "line" : 244,
+        "column" : 8,
+        "source_fragment" : "MyEgress"
+      },
+      "init_table" : "MyEgress.egress_port_table",
+      "tables" : [
+        {
+          "name" : "MyEgress.egress_port_table",
+          "id" : 8,
+          "source_info" : {
+            "filename" : "example2.p4",
+            "line" : 252,
+            "column" : 6,
+            "source_fragment" : "egress_port_table"
+          },
+          "key" : [
+            {
+              "match_type" : "exact",
+              "name" : "meta.output_port_index",
+              "target" : ["scalars", "metadata.output_port_index"],
+              "mask" : null
+            }
+          ],
+          "match_type" : "exact",
+          "type" : "simple",
+          "max_size" : 4096,
+          "with_counters" : false,
+          "support_timeout" : false,
+          "direct_meters" : null,
+          "action_ids" : [19, 16],
+          "actions" : ["MyEgress.egress_port_table_action", "NoAction"],
+          "base_default_next" : "MyEgress.neighbor_entry_table",
+          "next_tables" : {
+            "MyEgress.egress_port_table_action" : "MyEgress.neighbor_entry_table",
+            "NoAction" : "MyEgress.neighbor_entry_table"
+          },
+          "default_entry" : {
+            "action_id" : 16,
+            "action_const" : false,
+            "action_data" : [],
+            "action_entry_const" : false
+          }
+        },
+        {
+          "name" : "MyEgress.neighbor_entry_table",
+          "id" : 9,
+          "source_info" : {
+            "filename" : "example2.p4",
+            "line" : 266,
+            "column" : 6,
+            "source_fragment" : "neighbor_entry_table"
+          },
+          "key" : [
+            {
+              "match_type" : "exact",
+              "name" : "meta.neighbor_index",
+              "target" : ["scalars", "metadata.neighbor_index"],
+              "mask" : null
+            }
+          ],
+          "match_type" : "exact",
+          "type" : "simple",
+          "max_size" : 65536,
+          "with_counters" : false,
+          "support_timeout" : false,
+          "direct_meters" : null,
+          "action_ids" : [20, 17],
+          "actions" : ["MyEgress.neighbor_entry_table_action", "NoAction"],
+          "base_default_next" : "MyEgress.router_interface_table",
+          "next_tables" : {
+            "MyEgress.neighbor_entry_table_action" : "MyEgress.router_interface_table",
+            "NoAction" : "MyEgress.router_interface_table"
+          },
+          "default_entry" : {
+            "action_id" : 17,
+            "action_const" : false,
+            "action_data" : [],
+            "action_entry_const" : false
+          }
+        },
+        {
+          "name" : "MyEgress.router_interface_table",
+          "id" : 10,
+          "source_info" : {
+            "filename" : "example2.p4",
+            "line" : 280,
+            "column" : 6,
+            "source_fragment" : "router_interface_table"
+          },
+          "key" : [
+            {
+              "match_type" : "exact",
+              "name" : "meta.egress_router_interface",
+              "target" : ["scalars", "metadata.egress_router_interface"],
+              "mask" : null
+            }
+          ],
+          "match_type" : "exact",
+          "type" : "simple",
+          "max_size" : 65536,
+          "with_counters" : false,
+          "support_timeout" : false,
+          "direct_meters" : null,
+          "action_ids" : [21, 18],
+          "actions" : ["MyEgress.router_interface_table_action", "NoAction"],
+          "base_default_next" : null,
+          "next_tables" : {
+            "MyEgress.router_interface_table_action" : null,
+            "NoAction" : null
+          },
+          "default_entry" : {
+            "action_id" : 18,
+            "action_const" : false,
+            "action_data" : [],
+            "action_entry_const" : false
+          }
+        }
+      ],
+      "action_profiles" : [],
+      "conditionals" : []
+    }
+  ],
+  "checksums" : [],
+  "force_arith" : [],
+  "extern_instances" : [],
+  "field_aliases" : [
+    [
+      "queueing_metadata.enq_timestamp",
+      ["standard_metadata", "enq_timestamp"]
+    ],
+    [
+      "queueing_metadata.enq_qdepth",
+      ["standard_metadata", "enq_qdepth"]
+    ],
+    [
+      "queueing_metadata.deq_timedelta",
+      ["standard_metadata", "deq_timedelta"]
+    ],
+    [
+      "queueing_metadata.deq_qdepth",
+      ["standard_metadata", "deq_qdepth"]
+    ],
+    [
+      "intrinsic_metadata.ingress_global_timestamp",
+      ["standard_metadata", "ingress_global_timestamp"]
+    ],
+    [
+      "intrinsic_metadata.egress_global_timestamp",
+      ["standard_metadata", "egress_global_timestamp"]
+    ],
+    [
+      "intrinsic_metadata.lf_field_list",
+      ["standard_metadata", "lf_field_list"]
+    ],
+    [
+      "intrinsic_metadata.mcast_grp",
+      ["standard_metadata", "mcast_grp"]
+    ],
+    [
+      "intrinsic_metadata.resubmit_flag",
+      ["standard_metadata", "resubmit_flag"]
+    ],
+    [
+      "intrinsic_metadata.egress_rid",
+      ["standard_metadata", "egress_rid"]
+    ],
+    [
+      "intrinsic_metadata.recirculate_flag",
+      ["standard_metadata", "recirculate_flag"]
+    ]
+  ],
+  "program" : "example2_bmv2.json/example2.p4i",
+  "__meta__" : {
+    "version" : [2, 18],
+    "compiler" : "https://github.com/p4lang/p4c"
+  }
+}

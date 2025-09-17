@@ -1,0 +1,39 @@
+//
+// TABLE: egress_port_table
+// TYPE:  direct
+// SIZE:  4096
+//
+// KEY: 6 bits
+//  [5    .. 0   ] : output_port_index[5:0]
+//
+// RES: 40 bits
+//  [39   .. 34  ] : port_attributes[5:0]
+//  [33   .. 33  ] : drop
+//  [32   .. 32  ] : sflow
+//  [31   .. 0   ] : default_port_vlan[31:0]
+//
+
+//
+// TABLE: neighbor_entry_table
+// TYPE:  direct
+// SIZE:  65536
+//
+// KEY: 16 bits
+//  [15   .. 0   ] : neighbor_index[15:0]
+//
+// RES: 48 bits
+//  [47   .. 0   ] : destination_mac_address[47:0]
+//
+
+
+//
+// TABLE: router_interface_table
+// TYPE:  direct
+// SIZE:  65536
+//
+// KEY: 12 bits
+//  [11   .. 0   ] : egress_router_interface[11:0]
+//
+// RES: 48 bits
+//  [47   .. 0   ] : destination_ip_address[47:0]
+//

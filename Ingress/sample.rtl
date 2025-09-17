@@ -1,0 +1,149 @@
+//
+// TABLE: digest_profile_table
+// TYPE:  direct
+// SIZE:  256
+// PATH:  dut.ingress.digest_profile_table
+// DELAY: 0
+//
+// KEY: 8 bits
+//  [7    .. 0   ] : logical_interface_table_digest_profile_index[7:0]
+//
+// RES: 40 bits
+//  [39   .. 0   ] : digest_profile[39:0]
+//
+
+
+//
+// TABLE: ecmp_group_descriptor_table
+// TYPE:  direct
+// SIZE:  32768
+// PATH:  dut.ingress.ecmp_group_descriptor_table
+// DELAY: 0
+//
+// KEY: 17 bits
+//  [16   .. 0   ] : lpm_table_index[16:0]
+//
+// RES: 36 bits
+//  [35   .. 17  ] : ecmp_member_index[18:0]
+//  [16   .. 1   ] : ecmp_group_size[15:0]
+//  [0    .. 0   ] : ecmp_mode
+//
+
+
+//
+// TABLE: logical_interface_table
+// TYPE:  direct
+// SIZE:  12288
+// PATH:  dut.ingress.logical_interface_table
+// DELAY: 0
+//
+// KEY: 16 bits
+//  [15   .. 0   ] : resolved_logical_if_index[15:0]
+//
+// RES: 110 bits
+//  [109  .. 109 ] : vlan_member_admit
+//  [108  .. 61  ] : my_mac[47:0]
+//  [60   .. 46  ] : vrf[14:0]
+//  [45   .. 38  ] : logical_if_counter_id[7:0]
+//  [37   .. 26  ] : L3_interface_index[11:0]
+//  [25   .. 25  ] : allow_ipv4_unicast
+//  [24   .. 24  ] : allow_ipv6_unicast
+//  [23   .. 16  ] : digest_profile_index[7:0]
+//  [15   .. 8   ] : qos_source[7:0]
+//  [7    .. 0   ] : qos_profile[7:0]
+//
+
+
+//
+// TABLE: lpm_table
+// TYPE:  lpm
+// SIZE:  1048576
+// PATH:  dut.ingress.lpm_table
+// DELAY: 0
+//
+// KEY: 144 bits
+//  [143  .. 143 ] : parser1_ipv4_or_ipv6
+//  [142  .. 128 ] : logical_interface_table_vrf[14:0]
+//  [127  .. 0   ] : parser1_dest_ip[127:0]
+//
+// RES: 32 bits
+//  [31   .. 15  ] : index[16:0]
+//  [14   .. 12  ] : index_type[2:0]
+//  [11   .. 4   ] : packet_action[7:0]
+//  [3    .. 0   ] : acl_metadata[3:0]
+//
+
+
+//
+// TABLE: next_hop_group_member_table
+// TYPE:  direct
+// SIZE:  4096
+// PATH:  dut.ingress.next_hop_group_member_table
+// DELAY: 0
+//
+// KEY: 77 bits
+//  [76   .. 60  ] : lpm_table_index[16:0]
+//  [59   .. 43  ] : lpm_table_index[16:0]
+//  [42   .. 40  ] : lpm_table_index_type[2:0]
+//  [39   .. 32  ] : lpm_table_packet_action[7:0]
+//  [31   .. 0   ] : digest_result[31:0]
+//
+// RES: 33 bits
+//  [32   .. 32  ] : routing_strategy_type
+//  [31   .. 16  ] : group_members[15:0]
+//  [15   .. 0   ] : next_hop_id[15:0]
+//
+
+
+//
+// TABLE: next_hop_table
+// TYPE:  direct
+// SIZE:  4096
+// PATH:  dut.ingress.next_hop_table
+// DELAY: 0
+//
+// KEY: 12 bits
+//  [11   .. 0   ] : final_next_hop_id[11:0]
+//
+// RES: 63 bits
+//  [62   .. 59  ] : type_of_next_hop[3:0]
+//  [58   .. 47  ] : egress_router_interface[11:0]
+//  [46   .. 34  ] : destination_port[12:0]
+//  [33   .. 18  ] : neighbor_index[15:0]
+//  [17   .. 2   ] : tunnel_index[15:0]
+//  [1    .. 1   ] : tunnel_pkt
+//  [0    .. 0   ] : srv6_shift_or_term_re_encap
+//
+
+
+//
+// TABLE: port_table
+// TYPE:  direct
+// SIZE:  64
+// PATH:  dut.ingress.port_table
+// DELAY: 0
+//
+// KEY: 6 bits
+//  [5    .. 0   ] : src_port[5:0]
+//
+// RES: 23 bits
+//  [22   .. 7   ] : logical_if[15:0]
+//  [6    .. 6   ] : port_plus_vlan_en
+//  [5    .. 0   ] : logical_port_number[5:0]
+//
+
+
+//
+// TABLE: port_vlan_table
+// TYPE:  hash
+// SIZE:  12288
+// PATH:  dut.ingress.port_vlan_table
+// DELAY: 0
+//
+// KEY: 18 bits
+//  [17   .. 12  ] : port_table_logical_port_number[5:0]
+//  [11   .. 0   ] : parser1_outer_vlan[11:0]
+//
+// RES: 16 bits
+//  [15   .. 0   ] : logical_if[15:0]
+//

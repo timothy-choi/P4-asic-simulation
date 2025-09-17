@@ -1,0 +1,45 @@
+//
+// TABLE: mac_learning_table
+// TYPE:  hash
+// SIZE:  8192
+// PATH:  dut.ingress.mac_learning_table
+// DELAY: 0
+//
+// KEY: 52 bits
+//  [51   .. 4   ] : src_mac[47:0]
+//  [3    .. 0   ] : vlan_id[3:0]
+//
+// RES: 32 bits
+//  [31   .. 16  ] : port_id[15:0]
+//  [15   .. 0   ] : aging_timer[15:0]
+//
+
+//
+// TABLE: ipv4_host_table
+// TYPE:  direct
+// SIZE:  65536
+// PATH:  dut.ingress.ipv4_host_table
+// DELAY: 0
+//
+// KEY: 32 bits
+//  [31   .. 0   ] : dst_ip[31:0]
+//
+// RES: 64 bits
+//  [63   .. 48  ] : next_hop_id[15:0]
+//  [47   .. 32  ] : vrf_id[15:0]
+//  [31   .. 0   ] : mac_da[31:0]
+//
+
+//
+// TABLE: vlan_translation_table
+// TYPE:  direct
+// SIZE:  4096
+// PATH:  dut.ingress.vlan_translation_table
+// DELAY: 0
+//
+// KEY: 12 bits
+//  [11   .. 0   ] : input_vlan_id[11:0]
+//
+// RES: 12 bits
+//  [11   .. 0   ] : output_vlan_id[11:0]
+//
