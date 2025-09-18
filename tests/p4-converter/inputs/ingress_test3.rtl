@@ -1,0 +1,13 @@
+//
+// TABLE: zero_table_ingress
+// TYPE: direct
+// SIZE: 0
+// PATH: dut.ingress.zero_table_ingress
+// DELAY: 0
+//
+// KEY: 4 bits
+//  [3 .. 0] : key_field[3:0]
+//
+// RES: 4 bits
+//  [3 .. 0] : result_field[3:0]
+//

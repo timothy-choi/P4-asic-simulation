@@ -182,6 +182,8 @@ def write_to_file(p4_filename, p4_tables):
         outfile.write(p4_tables)
 
 def assemble_file(ingress_p4_tables, egress_p4_tables, key_fields, ingress_table_names, egress_table_names):
+    if not ingress_p4_tables or not egress_p4_tables:
+        return ""
     headers = """// asic_pipeline.p4
 #include <core.p4>
 #include <v1model.p4>
@@ -296,8 +298,7 @@ V1Switch(
     MyEgress(),
     MyComputeChecksum(),
     MyDeparser()
-) main;
-                  """
+) main;"""
 
     return headers + "\n\n" + metadata_struct + "\n\n" + second_pt + "\n\n" + ingress_control + "\n\n" + egress_control + "\n\n" + last_part + "\n"
 
@@ -320,5 +321,5 @@ if __name__ == "__main__":
 
     updated_file = assemble_file(ingress_p4_tables, egress_p4_tables, ingress_key_blocks, ingress_table_names, egress_table_names)
 
-    if updated_file:
+    if updated_file != "":
         write_to_file(main_filename, updated_file)
